@@ -1,10 +1,13 @@
 package com.autu.lio
 
 import com.autu.lio.BuildConfig
+import com.google.firebase.messaging.FirebaseMessaging
 import android.app.Activity
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Build
 import android.net.Uri
@@ -93,10 +96,35 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        captureFcmToken()
+        requestNotificationPermissionOnce()
         prepareDisplayGeometryCapture()
         setContent {
             AutuLioAppEntry()
         }
+    }
+
+    private fun captureFcmToken() {
+        // The token stays on-device until the authenticated Cloudflare device-registration
+        // endpoint is implemented. Never embed a Firebase service-account key in the APK.
+        FirebaseMessaging.getInstance().token
+            .addOnSuccessListener { token ->
+                getSharedPreferences("autu_fcm_state", MODE_PRIVATE)
+                    .edit()
+                    .putString("fcm_token", token)
+                    .apply()
+            }
+    }
+
+    private fun requestNotificationPermissionOnce() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+
+        val prefs = getSharedPreferences("autu_fcm_state", MODE_PRIVATE)
+        if (prefs.getBoolean("notification_permission_requested", false)) return
+
+        prefs.edit().putBoolean("notification_permission_requested", true).apply()
+        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7301)
     }
 
     private fun prepareDisplayGeometryCapture() {
