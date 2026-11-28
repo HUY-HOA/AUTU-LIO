@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "45851070932",
+    "project_id": "autu-lio-515207",
+    "storage_bucket": "autu-lio-515207.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:45851070932:android:0649541e51538e487fc641",
+        "android_client_info": {
+          "package_name": "com.autu.lio"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "45851070932-nm7p19g66jgbvrervag9f1gg4n7bavvo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_7kZWfW5ehRM8K649iU8c9Wisk3XoPLY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "45851070932-nm7p19g66jgbvrervag9f1gg4n7bavvo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
