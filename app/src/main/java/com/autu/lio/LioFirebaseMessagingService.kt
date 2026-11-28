@@ -1,11 +1,11 @@
 package com.autu.lio
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.os.Build
 import android.content.Intent
-import androidx.core.app.NotificationCompat
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
@@ -63,14 +63,14 @@ class LioFirebaseMessagingService : FirebaseMessagingService() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+        val notification = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_notify_chat)
             .setContentTitle(title.take(80))
             .setContentText(body.take(180))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body.take(1000)))
+            .setStyle(Notification.BigTextStyle().bigText(body.take(1000)))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setPriority(Notification.PRIORITY_HIGH)
             .build()
 
         manager.notify((System.currentTimeMillis() and 0x7fffffff).toInt(), notification)
