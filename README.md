@@ -13,9 +13,15 @@ API máy chủ: **https://autu-lio-auth-api.coc-lio-data.workers.dev/**. API ph�
 
 Phạm vi vận hành hiện tại chỉ dùng OWNER và CUSTOMER. Quy trình cộng tác viên/nhà phát triển được để dành cho giai đoạn sau; hiện chưa triển khai onboarding người viết AUTU. Mọi quyền vẫn do máy chủ xác minh, không cấp quyền bằng bộ chọn vai trò cục bộ.
 
-## Thông báo cập nhật
+## Thông báo đẩy (FCM)
 
-AUTU-LIO không sử dụng Firebase SDK hoặc dịch vụ Firebase. Đăng nhập, dữ liệu tài khoản, giấy phép, thiết bị, công bố phiên bản và API vẫn do Cloudflare xử lý. Ứng dụng kiểm tra bản cập nhật khi khởi động hoặc khi người dùng chủ động chọn kiểm tra.
+Firebase Cloud Messaging chỉ dùng để vận chuyển thông báo đẩy; đăng nhập, dữ liệu tài khoản, giấy phép, thiết bị, công bố phiên bản và API nghiệp vụ vẫn do Cloudflare xử lý.
+
+Cấu hình Firebase Android cho project `autu-lio-515207` đã được thêm tại `app/google-services.json` với package `com.autu.lio`. Firebase Messaging SDK, service nhận thông báo, lấy/lưu FCM token cục bộ và yêu cầu quyền thông báo Android 13+ đã được tích hợp.
+
+**Chưa hoàn tất gửi thông báo thực tế:** token hiện chỉ lưu trên thiết bị. API Cloudflare đăng ký token, liên kết token với tài khoản/thiết bị và gửi FCM HTTP v1 cần được triển khai tiếp. Firebase Service Account private key phải được lưu trong Cloudflare Worker Secrets, tuyệt đối không đưa vào repository hoặc APK.
+
+Ứng dụng vẫn kiểm tra bản cập nhật qua API Cloudflare khi khởi động hoặc khi người dùng chủ động chọn kiểm tra.
 
 ## Website công khai
 
