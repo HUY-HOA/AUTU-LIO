@@ -11,9 +11,13 @@ Use GitHub private vulnerability reporting:
 
 Do not send signing keystores, passwords, Cloudflare API tokens, Worker secrets, Google OAuth credentials, customer data, or session tokens in a report.
 
+## Confidential reporting
+
+When this repository is public and GitHub Private Vulnerability Reporting is enabled, use **Security → Report a vulnerability**. GitHub's private vulnerability reporting is for public repositories; it is not a reporting channel after this repository is made private. If the repository is private, do not publish details in Issues or Discussions. Contact the maintainer through an established private channel without sending credentials or customer data.
+
 ## Supported code
 
-Security fixes are applied to the main branch. The public repository is not a confidentiality boundary; source, Git history, workflow files and issue content must be treated as public.
+Security fixes are applied to the main branch. This repository has been public. Switching it to private cannot revoke clones already downloaded or public copies outside the repository. Treat any previously exposed credential as compromised.
 
 ## Current backend status
 
