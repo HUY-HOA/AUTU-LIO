@@ -131,7 +131,7 @@ Quyết định ngày 26/11/2026: AUTU-LIO dùng Cloudflare Workers + D1 + WorkM
 - Không tự động bắt đầu/chạy lại runtime khi nhận thông báo. Người dùng phải chủ động mở app và thực hiện thao tác được phép.
 - Không thêm Firebase/FCM, OneSignal, Pushy, ntfy hoặc dịch vụ push bên ngoài cho kiến trúc mặc định. Chỉ xem xét nhà cung cấp push khác nếu chủ dự án yêu cầu riêng.
 
-## 13. Baseline bảo mật cho repository Public
+## 13. Baseline bảo mật cho repository
 
 Quyết định bảo mật ngày 26/11/2026:
 
@@ -146,3 +146,8 @@ Quyết định bảo mật ngày 26/11/2026:
 - Worker phải xác minh tài khoản, license, trạng thái thiết bị và quyền gói ở phía server cho mọi thao tác nhạy cảm. Thông báo chỉ là thông tin, không phải cơ chế cấp/thu hồi quyền.
 - Không đưa dữ liệu khách hàng, script chưa công bố, package plaintext, private key hoặc token vào log/issue/commit. Không tạo endpoint chẩn đoán trả secret hoặc dump toàn bộ environment.
 - Không tự xoay/xóa secret đang chạy khi chưa đánh giá ảnh hưởng và chuẩn bị rollback.
+
+- Nếu chuyển AUTU-LIO sang Private, không được để website công khai trỏ trực tiếp đến GitHub Releases hoặc trang mã nguồn. Tải APK công khai phải đi qua Cloudflare update Worker proxy.
+- Worker `autu-lio-updates` cần một fine-grained `GITHUB_TOKEN` chỉ được cấp quyền đọc Contents và Metadata của riêng `HUY-HOA/AUTU-LIO`; kiểm thử token sau khi chuyển kho sang Private. Không cấp quyền ghi/quản trị/workflow và không nhúng token vào website/APK.
+- Download page dùng URL proxy cố định `/v1/download/latest`; Worker phải trả về APK Release đúng package, giữ SHA-256 và hỗ trợ HEAD/Range trước khi phát hành thay đổi.
+- Private repository không hỗ trợ GitHub Private Vulnerability Reporting trên GitHub.com; khi kho đã Private, báo cáo lỗ hổng cần dùng kênh liên hệ riêng đã công bố, không đăng chi tiết khai thác công khai.
