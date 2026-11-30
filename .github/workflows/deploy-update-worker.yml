@@ -1,11 +1,19 @@
 name: Deploy AUTU-LIO APK update Worker
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "cloudflare/update-worker.js"
+      - "cloudflare/wrangler.update.jsonc"
+      - "backend/website/download/**"
+      - ".github/workflows/deploy-update-worker.yml"
   push:
     branches: [main]
     paths:
       - "cloudflare/update-worker.js"
       - "cloudflare/wrangler.update.jsonc"
+      - "backend/website/download/**"
       - ".github/workflows/deploy-update-worker.yml"
   workflow_dispatch:
 
@@ -17,6 +25,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    name: Validate update proxy and public download page (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Validate update proxy and download-page routing
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp cloudflare/update-worker.js "$RUNNER_TEMP/update-worker.mjs"
+          node --check "$RUNNER_TEMP/update-worker.mjs"
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          const config = JSON.parse(readFileSync("cloudflare/wrangler.update.jsonc", "utf8"));
+          const worker = readFileSync("cloudflare/update-worker.js", "utf8");
+          const page = readFileSync("backend/website/download/index.html", "utf8");
+          assert.equal(config.name, "autu-lio-updates");
+          assert.match(worker, /apkMatch\[1\] === "latest" \? null : apkMatch\[1\]/);
+          assert.match(page, /https:\/\/autu-lio-updates\.coc-lio-data\.workers\.dev\/v1\/download\/latest/);
+          assert.doesNotMatch(page, /github\.com\/HUY-HOA\/AUTU-LIO\/releases/);
+          assert.doesNotMatch(page, /github\.com\/HUY-HOA\/AUTU-LIO["']/);
+          console.log("AUTU-LIO private-source download route validated.");
+          JS
+
   deploy:
     if: github.ref == 'refs/heads/main'
     name: Deploy and verify AUTU-LIO update Worker
