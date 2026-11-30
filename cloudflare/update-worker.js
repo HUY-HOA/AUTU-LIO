@@ -289,7 +289,10 @@ export default {
     const apkMatch = url.pathname.match(/^\/v1\/download\/([A-Za-z0-9._-]{1,100})$/);
     if (apkMatch) {
       try {
-        const { apk } = await getRelease(apkMatch[1], env);
+        // Stable public download link: "latest" resolves server-side to the
+        // current signed GitHub Release without exposing the private repo.
+        const requestedTag = apkMatch[1] === "latest" ? null : apkMatch[1];
+        const { apk } = await getRelease(requestedTag, env);
         if (head) return new Response(null, { status: 200, headers: downloadHeaders(apk) });
         return await streamAsset(request, env, apk, APK_MIME);
       } catch {

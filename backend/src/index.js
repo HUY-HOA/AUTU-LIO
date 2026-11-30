@@ -19,6 +19,13 @@ function configuredOrigins(env) {
     .filter(Boolean);
 }
 
+function validateOrigin(request, env) {
+  const origin = request.headers.get("Origin");
+  if (origin && !configuredOrigins(env).includes(origin)) {
+    throw new HttpError(403, "origin_not_allowed", "Request origin is not allowed.");
+  }
+}
+
 function response(request, data, status = 200, env = {}) {
   const origin = request.headers.get("Origin");
   const allowed = configuredOrigins(env);
@@ -110,9 +117,38 @@ function parseJson(value) {
   }
 }
 
-async function readBody(request, maxChars = 24_000) {
-  const text = await request.text();
-  if (text.length > maxChars) throw new HttpError(413, "body_too_large", "Request body is too large.");
+async function readBody(request, maxBytes = 24_000) {
+  const declaredLength = Number(request.headers.get("content-length") || "0");
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    throw new HttpError(413, "body_too_large", "Request body is too large.");
+  }
+  if (!request.body) return {};
+
+  const reader = request.body.getReader();
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        try { await reader.cancel(); } catch {}
+        throw new HttpError(413, "body_too_large", "Request body is too large.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const text = new TextDecoder().decode(bytes);
   return text ? parseJson(text) : {};
 }
 
@@ -1840,6 +1876,7 @@ async function route(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
+  validateOrigin(request, env);
 
   if (method === "OPTIONS") {
     const origin = request.headers.get("Origin");

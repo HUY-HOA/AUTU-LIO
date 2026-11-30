@@ -95,3 +95,12 @@ Không có khóa giải mã chung trong APK. Tuy nhiên, khi script được gi�
 - Cần duy trì keystore ký Release AILIO dùng chung cho AUTU-LIO, COC-LIO và GPS-LIO; cấu hình đủ bốn GitHub Actions secrets `AILIO_*` trong từng repository và lưu bản sao lưu an toàn.
 - Kiểm thử cài đặt/cập nhật Release bằng cùng một chữ ký ổn định; không tự động xoay hoặc thay signing key sau khi đã phát hành.
 - Tiếp tục bổ sung kiểm thử runtime và chống giả mạo phù hợp; không xem R8 hay mã hóa package là ranh giới bảo mật duy nhất.
+
+## 8. Private source repository and public APK distribution
+
+- The source repository may be made private without requiring end users to have GitHub accounts, but public downloads must not link directly to the private GitHub Releases page.
+- The public AUTU-LIO download page uses the Cloudflare update Worker proxy at `https://autu-lio-updates.coc-lio-data.workers.dev/v1/download/latest`. The Worker reads the current signed APK from the private source repository and streams it to the user without exposing the GitHub token.
+- The update Worker uses the `GITHUB_TOKEN` Cloudflare Worker Secret. Before making the source repository private, confirm this is a fine-grained token explicitly authorized for `HUY-HOA/AUTU-LIO` with read-only **Contents** and **Metadata** permissions. Do not grant write, administration, workflow, or organization-wide access.
+- After changing visibility, verify `GET /v1/latest`, `HEAD /v1/download/latest`, a ranged download, and a complete download from a non-owner browser. If these fail, fix the token's repository access; never embed it in the website, APK, or Git history.
+- The public download website must not expose a direct link to the private source repository or its GitHub Releases page.
+- No production Worker deployment is implied by changing these source files. The update Worker and website changes deploy only through the existing main-branch workflow after the owner approves and merges the pull request.
