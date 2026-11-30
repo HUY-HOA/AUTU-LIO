@@ -53,3 +53,41 @@ client_secret*.json
 .firebase/
 firebase-debug.log
 firebase-debug.*.log
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.externalNativeBuild/
+.cxx/
+
+# Node / Cloudflare local state
+node_modules/
+.wrangler/
+**/.wrangler/
+**/.dev.vars
+**/.dev.vars.*
+**/.env
+**/.env.*
+!.env.example
+!.dev.vars.example
+
+# Firebase / Google service-account configuration
+**/google-services.json
+**/*service-account*.json
+**/*service_account*.json
+
+# Signing material and private keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# .NET build output
+**/bin/
+**/obj/
