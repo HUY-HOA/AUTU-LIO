@@ -69,3 +69,8 @@ Xem [phạm vi toàn diện và lộ trình AUTU Script](docs/09-AUTU-SCRIPT-COM
 ## Yêu cầu chủ dự án
 
 Các yêu cầu đã thống nhất, nguyên tắc phát triển và tiêu chí nghiệm thu được theo dõi tại [docs/USER-REQUIREMENTS.md](docs/USER-REQUIREMENTS.md). Đọc tài liệu này trước khi sửa mã nguồn hoặc phát hành.
+
+
+## Quy chuẩn tài sản hình ảnh dùng chung
+
+AUTU-LIO và mọi dự án AILIO phải tuân thủ [Quy chuẩn nguồn tài sản hình ảnh và thương hiệu](https://github.com/HUY-HOA/COC-LIO/blob/main/docs/QUY_CHUAN_NGUON_TAI_SAN_HINH_ANH.md). Chỉ dùng tài sản bên thứ ba từ nguồn chính thức và trong phạm vi quyền sử dụng được cấp; không lấy ảnh từ nguồn không xác minh hoặc dùng ảnh AI để giả làm tài sản chính thức.
