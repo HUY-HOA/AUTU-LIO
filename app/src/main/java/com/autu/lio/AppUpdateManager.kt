@@ -564,24 +564,6 @@ object AppUpdateManager {
         beginDownload(activity, version, transferUrl, sha)
     }
 
-    private fun maybeRequestNotificationPermission(activity: Activity) {
-        if (Build.VERSION.SDK_INT < 33 ||
-            activity.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) return
-        val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_NOTIFICATION_PERMISSION_PROMPTED, false)) return
-        prefs.edit().putBoolean(KEY_NOTIFICATION_PERMISSION_PROMPTED, true).apply()
-        AlertDialog.Builder(activity)
-            .setTitle("Cho phép thông báo cập nhật")
-            .setMessage("Android đôi khi yêu cầu xác nhận cài đặt sau khi tải APK. Cho phép thông báo để có thể mở bước xác nhận nếu ứng dụng đang chạy nền. Bạn vẫn có thể tiếp tục tải nếu không bật.")
-            .setPositiveButton("Cho phép") { _, _ ->
-                if (Build.VERSION.SDK_INT >= 33) {
-                    activity.requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 7822)
-                }
-            }
-            .setNegativeButton("Tiếp tục không bật", null)
-            .show()
-    }
 
     @Synchronized
     private fun beginDownload(activity: Activity, version: String, url: String, sha: String?) {
