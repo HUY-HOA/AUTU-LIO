@@ -119,17 +119,16 @@ Theo trạng thái repository, các hạng mục cần tiếp tục kiểm tra t
 
 **Quy tắc cập nhật sổ:** Yêu cầu mới phải được thêm vào đây và tài liệu kỹ thuật có liên quan. Khi hoàn thành, cập nhật trạng thái và bằng chứng kiểm thử; không đánh dấu hoàn thành chỉ vì có giao diện hoặc CI compile thành công.
 
-## 12. Quyết định kiến trúc thông báo — dùng chung chuẩn không Firebase/FCM
+## 12. Quyết định hiện hành — tắt thông báo hệ thống trong AUTU-LIO
 
-Quyết định ngày 26/11/2026: AUTU-LIO dùng Cloudflare Workers + D1 + WorkManager + Android Local Notification làm phương án thông báo mặc định. Không yêu cầu Firebase hoặc FCM.
+Quyết định ngày 02/12/2026: AUTU-LIO không gửi thông báo sự kiện, cộng đồng, tài khoản, license hoặc cập nhật ra Android.
 
-- Workers cung cấp API thông báo; D1 lưu thông báo, trạng thái đã nhận/đã đọc và phạm vi tài khoản/thiết bị khi cần.
-- WorkManager kiểm tra API khi có mạng; Android NotificationManager/NotificationCompat hiển thị thông báo. Dùng notification channel phù hợp, quyền POST_NOTIFICATIONS và cơ chế chống trùng theo notification ID.
-- Công việc định kỳ WorkManager có chu kỳ tối thiểu 15 phút; Android Doze, tiết kiệm pin và chính sách OEM có thể trì hoãn thêm. Không quảng cáo đây là push tức thời hoặc bảo đảm thông báo đúng phút.
-- Payload thông báo chỉ chứa metadata tối thiểu. Không đưa mã AUTU Script, nội dung package, khóa, token, dữ liệu đăng nhập hoặc bí mật vào notification payload hay log.
-- Thông báo thay đổi license, thiết bị, package và cập nhật chỉ mang tính thông tin. Thu hồi quyền phải được kiểm tra và thực thi ở Worker/API trong mọi thao tác nhạy cảm; không dựa vào việc thiết bị đã nhận thông báo để bảo vệ quyền truy cập.
-- Không tự động bắt đầu/chạy lại runtime khi nhận thông báo. Người dùng phải chủ động mở app và thực hiện thao tác được phép.
-- Không thêm Firebase/FCM, OneSignal, Pushy, ntfy hoặc dịch vụ push bên ngoài cho kiến trúc mặc định. Chỉ xem xét nhà cung cấp push khác nếu chủ dự án yêu cầu riêng.
+- Android không khai báo/yêu cầu quyền POST_NOTIFICATIONS.
+- FCM đã được gỡ khỏi app: không còn Firebase Messaging dependency, service nhận tin, tạo token hoặc đăng ký thiết bị nhận push.
+- WorkManager scheduler chỉ hủy lịch đồng bộ cũ; worker tương thích không thực hiện truy vấn inbox. AuthRepository không tải hoặc đánh dấu đã đọc notification.
+- DownloadManager ẩn thông báo hoàn tất tải APK.
+- API và bản ghi thông báo cũ ở Cloudflare D1 được giữ lại nhưng Android không đọc hoặc hiển thị chúng.
+- Thu hồi quyền và xác minh phiên vẫn được kiểm tra trực tiếp qua API trong các thao tác nhạy cảm; không phụ thuộc vào thông báo.
 
 ## 13. Baseline bảo mật cho repository
 
