@@ -577,7 +577,7 @@ object AppUpdateManager {
                 .setMimeType(if (isDelta) "application/gzip" else APK_MIME)
                 .setAllowedOverMetered(true)
                 .setAllowedOverRoaming(false)
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN)
+                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
                 .setDestinationInExternalFilesDir(activity, Environment.DIRECTORY_DOWNLOADS,
                     "AUTU-LIO-${version}-${System.currentTimeMillis()}.${if (isDelta) "lio.gz" else "apk"}")
             val manager = activity.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
