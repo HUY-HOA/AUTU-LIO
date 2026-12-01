@@ -1,7 +1,6 @@
 package com.autu.lio
 
 import com.autu.lio.BuildConfig
-import com.google.firebase.messaging.FirebaseMessaging
 import android.app.Activity
 import android.Manifest
 import android.annotation.SuppressLint
@@ -96,16 +95,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        disableFcmPush()
         prepareDisplayGeometryCapture()
         setContent {
             AutuLioAppEntry()
         }
-    }
-
-    private fun disableFcmPush() {
-        getSharedPreferences("autu_fcm_state", MODE_PRIVATE).edit().clear().apply()
-        runCatching { FirebaseMessaging.getInstance().deleteToken() }
     }
 
     private fun prepareDisplayGeometryCapture() {
