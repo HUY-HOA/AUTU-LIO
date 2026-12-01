@@ -127,6 +127,6 @@ The production Worker and D1 backend are deployed automatically by `.github/work
 - Legacy routes remain available: GET /api/notifications, POST /api/notifications/:id/read and OWNER-only POST /api/admin/notifications.
 - Release publication and OWNER actions may still create legacy notification records in D1; these are not delivered to Android devices.
 - Current AUTU-LIO Android builds do not poll the inbox, display local event/update notifications, or request POST_NOTIFICATIONS.
-- The WorkManager notification scheduler cancels prior work; its compatibility worker is a no-op. Update downloads use DownloadManager with VISIBILITY_HIDDEN.
+- The WorkManager notification scheduler cancels prior work; its compatibility worker is a no-op. DownloadManager hiện thông báo hệ thống trong lúc tải do Android không cho APK thông thường ẩn hoàn toàn kiểu này; sau khi tải xong không hiện thông báo hoàn tất.
 - Firebase Cloud Messaging has been removed from the Android app: no Firebase Messaging dependency, messaging service, token registration or push receiver remains.
 - Legacy D1 notification records may remain on the server, but the Android app does not fetch or display them.
