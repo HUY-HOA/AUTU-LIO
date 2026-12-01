@@ -561,7 +561,6 @@ object AppUpdateManager {
             promptInstallPermission(activity)
             return
         }
-        maybeRequestNotificationPermission(activity)
         beginDownload(activity, version, transferUrl, sha)
     }
 
